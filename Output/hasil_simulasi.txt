@@ -1,0 +1,56 @@
+SIMULASI CACHE MEMORY - DIRECT MAPPING vs SET ASSOCIATIVE
+Cache 128 B, blok 16 B (8 line), LRU | Hit=1 siklus, Miss=10 siklus
+------------------------------------------------------------------------------------------------
+Workload                Desain                   Akses   Hit  Miss  HitRate  Comp   Cap  Conf  Siklus/akses
+Sequential              Direct Mapping             256   192    64   75.00%    32    32     0          3.25
+Sequential              2-Way Set Associative      256   192    64   75.00%    32    32     0          3.25
+Sequential              4-Way Set Associative      256   192    64   75.00%    32    32     0          3.25
+Sequential              Fully Associative          256   192    64   75.00%    32    32     0          3.25
+Loop kecil              Direct Mapping             320   316     4   98.75%     4     0     0          1.11
+Loop kecil              2-Way Set Associative      320   316     4   98.75%     4     0     0          1.11
+Loop kecil              4-Way Set Associative      320   316     4   98.75%     4     0     0          1.11
+Loop kecil              Fully Associative          320   316     4   98.75%     4     0     0          1.11
+Dot product (2 aliran)  Direct Mapping             256     0   256    0.00%    16    48   192         10.00
+Dot product (2 aliran)  2-Way Set Associative      256   192    64   75.00%    16    48     0          3.25
+Dot product (2 aliran)  4-Way Set Associative      256   192    64   75.00%    16    48     0          3.25
+Dot product (2 aliran)  Fully Associative          256   192    64   75.00%    16    48     0          3.25
+Vector add (3 aliran)   Direct Mapping             384     0   384    0.00%    24    72   288         10.00
+Vector add (3 aliran)   2-Way Set Associative      384     0   384    0.00%    24    72   288         10.00
+Vector add (3 aliran)   4-Way Set Associative      384   288    96   75.00%    24    72     0          3.25
+Vector add (3 aliran)   Fully Associative          384   288    96   75.00%    24    72     0          3.25
+Matriks per kolom       Direct Mapping             256     0   256    0.00%    16    48   192         10.00
+Matriks per kolom       2-Way Set Associative      256     0   256    0.00%    16    48   192         10.00
+Matriks per kolom       4-Way Set Associative      256     0   256    0.00%    16    48   192         10.00
+Matriks per kolom       Fully Associative          256   192    64   75.00%    16    48     0          3.25
+Acak seragam            Direct Mapping            2000   260  1740   13.00%    64  1585    91          8.83
+Acak seragam            2-Way Set Associative     2000   268  1732   13.40%    64  1605    63          8.79
+Acak seragam            4-Way Set Associative     2000   268  1732   13.40%    64  1636    32          8.79
+Acak seragam            Fully Associative         2000   268  1732   13.40%    64  1668     0          8.79
+Acak berlokalitas       Direct Mapping            2000  1434   566   71.70%    64   369   133          3.55
+Acak berlokalitas       2-Way Set Associative     2000  1439   561   71.95%    64   389   108          3.52
+Acak berlokalitas       4-Way Set Associative     2000  1457   543   72.85%    64   428    51          3.44
+Acak berlokalitas       Fully Associative         2000  1452   548   72.60%    64   484     0          3.47
+
+CONTOH JEJAK (cache 4 line, 1 alamat = 1 blok, akses 0 4 0 4 0 4 1 5 1 5)
+  Direct Mapping:
+    alamat 0: index=0 tag=0 -> MISS
+    alamat 4: index=0 tag=1 -> MISS
+    alamat 0: index=0 tag=0 -> MISS
+    alamat 4: index=0 tag=1 -> MISS
+    alamat 0: index=0 tag=0 -> MISS
+    alamat 4: index=0 tag=1 -> MISS
+    alamat 1: index=1 tag=0 -> MISS
+    alamat 5: index=1 tag=1 -> MISS
+    alamat 1: index=1 tag=0 -> MISS
+    alamat 5: index=1 tag=1 -> MISS
+  2-Way Set Associative:
+    alamat 0: index=0 tag=0 -> MISS
+    alamat 4: index=0 tag=2 -> MISS
+    alamat 0: index=0 tag=0 -> HIT
+    alamat 4: index=0 tag=2 -> HIT
+    alamat 0: index=0 tag=0 -> HIT
+    alamat 4: index=0 tag=2 -> HIT
+    alamat 1: index=1 tag=0 -> MISS
+    alamat 5: index=1 tag=2 -> MISS
+    alamat 1: index=1 tag=0 -> HIT
+    alamat 5: index=1 tag=2 -> HIT

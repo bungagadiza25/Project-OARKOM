@@ -1,0 +1,29 @@
+workload,design,ways,policy,accesses,hits,misses,hit_rate,miss_rate,compulsory,capacity,conflict,cycles,avg_cycles
+Sequential,Direct Mapping,1,LRU,256,192,64,75.0,25.0,32,32,0,832,3.25
+Sequential,2-Way Set Associative,2,LRU,256,192,64,75.0,25.0,32,32,0,832,3.25
+Sequential,4-Way Set Associative,4,LRU,256,192,64,75.0,25.0,32,32,0,832,3.25
+Sequential,Fully Associative,8,LRU,256,192,64,75.0,25.0,32,32,0,832,3.25
+Loop kecil,Direct Mapping,1,LRU,320,316,4,98.75,1.25,4,0,0,356,1.113
+Loop kecil,2-Way Set Associative,2,LRU,320,316,4,98.75,1.25,4,0,0,356,1.113
+Loop kecil,4-Way Set Associative,4,LRU,320,316,4,98.75,1.25,4,0,0,356,1.113
+Loop kecil,Fully Associative,8,LRU,320,316,4,98.75,1.25,4,0,0,356,1.113
+Dot product (2 aliran),Direct Mapping,1,LRU,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Dot product (2 aliran),2-Way Set Associative,2,LRU,256,192,64,75.0,25.0,16,48,0,832,3.25
+Dot product (2 aliran),4-Way Set Associative,4,LRU,256,192,64,75.0,25.0,16,48,0,832,3.25
+Dot product (2 aliran),Fully Associative,8,LRU,256,192,64,75.0,25.0,16,48,0,832,3.25
+Vector add (3 aliran),Direct Mapping,1,LRU,384,0,384,0.0,100.0,24,72,288,3840,10.0
+Vector add (3 aliran),2-Way Set Associative,2,LRU,384,0,384,0.0,100.0,24,72,288,3840,10.0
+Vector add (3 aliran),4-Way Set Associative,4,LRU,384,288,96,75.0,25.0,24,72,0,1248,3.25
+Vector add (3 aliran),Fully Associative,8,LRU,384,288,96,75.0,25.0,24,72,0,1248,3.25
+Matriks per kolom,Direct Mapping,1,LRU,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Matriks per kolom,2-Way Set Associative,2,LRU,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Matriks per kolom,4-Way Set Associative,4,LRU,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Matriks per kolom,Fully Associative,8,LRU,256,192,64,75.0,25.0,16,48,0,832,3.25
+Acak seragam,Direct Mapping,1,LRU,2000,260,1740,13.0,87.0,64,1585,91,17660,8.83
+Acak seragam,2-Way Set Associative,2,LRU,2000,268,1732,13.4,86.6,64,1605,63,17588,8.794
+Acak seragam,4-Way Set Associative,4,LRU,2000,268,1732,13.4,86.6,64,1636,32,17588,8.794
+Acak seragam,Fully Associative,8,LRU,2000,268,1732,13.4,86.6,64,1668,0,17588,8.794
+Acak berlokalitas,Direct Mapping,1,LRU,2000,1434,566,71.7,28.3,64,369,133,7094,3.547
+Acak berlokalitas,2-Way Set Associative,2,LRU,2000,1439,561,71.95,28.05,64,389,108,7049,3.525
+Acak berlokalitas,4-Way Set Associative,4,LRU,2000,1457,543,72.85,27.15,64,428,51,6887,3.443
+Acak berlokalitas,Fully Associative,8,LRU,2000,1452,548,72.6,27.4,64,484,0,6932,3.466

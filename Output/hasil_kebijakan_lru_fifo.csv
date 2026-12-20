@@ -1,0 +1,15 @@
+workload,policy,accesses,hits,misses,hit_rate,miss_rate,compulsory,capacity,conflict,cycles,avg_cycles
+Sequential,LRU,256,192,64,75.0,25.0,32,32,0,832,3.25
+Sequential,FIFO,256,192,64,75.0,25.0,32,32,0,832,3.25
+Loop kecil,LRU,320,316,4,98.75,1.25,4,0,0,356,1.113
+Loop kecil,FIFO,320,316,4,98.75,1.25,4,0,0,356,1.113
+Dot product (2 aliran),LRU,256,192,64,75.0,25.0,16,48,0,832,3.25
+Dot product (2 aliran),FIFO,256,192,64,75.0,25.0,16,48,0,832,3.25
+Vector add (3 aliran),LRU,384,0,384,0.0,100.0,24,72,288,3840,10.0
+Vector add (3 aliran),FIFO,384,0,384,0.0,100.0,24,72,288,3840,10.0
+Matriks per kolom,LRU,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Matriks per kolom,FIFO,256,0,256,0.0,100.0,16,48,192,2560,10.0
+Acak seragam,LRU,2000,268,1732,13.4,86.6,64,1605,63,17588,8.794
+Acak seragam,FIFO,2000,273,1727,13.65,86.35,64,1601,62,17543,8.771
+Acak berlokalitas,LRU,2000,1439,561,71.95,28.05,64,389,108,7049,3.525
+Acak berlokalitas,FIFO,2000,1353,647,67.65,32.35,64,399,184,7823,3.912
